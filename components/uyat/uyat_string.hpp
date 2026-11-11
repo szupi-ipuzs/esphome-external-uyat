@@ -1,5 +1,5 @@
 #pragma once
-#include "esphome/core/helpers.h"
+#include "esphome/core/alloc_helpers.h"
 #include <vector>
 #include "sma_stl.hpp"
 #include <cstring>
@@ -103,6 +103,15 @@ struct StringHelpers
       size_t actual_len = ::esphome::base64_decode(reinterpret_cast<const uint8_t *>(encoded_string.c_str()), encoded_string.length(), ret.data(), max_len);
       ret.resize(actual_len);
       return ret;
+   }
+
+   static StaticString base64_encode(const uint8_t *buf, size_t buf_len) {
+      auto encoded = ::esphome::base64_encode(buf, buf_len);
+      if (encoded.empty())
+      {
+         return StaticString{};
+      }
+      return StaticString(&encoded.data()[0], &encoded.data()[encoded.size()]);
    }
 };
 

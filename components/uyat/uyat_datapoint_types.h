@@ -126,7 +126,7 @@ struct BoolDatapointValue {
 
   StaticString to_string() const
   {
-    return TRUEFALSE(value);
+    return value? "TRUE" : "FALSE";
   }
 
   std::vector<uint8_t> to_payload() const
